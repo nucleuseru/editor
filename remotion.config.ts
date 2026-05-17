@@ -7,5 +7,9 @@
 
 import { Config } from "@remotion/cli/config";
 
-Config.setVideoImageFormat("jpeg");
+Config.setConcurrency(4);
+Config.setAskAIEnabled(false);
 Config.setOverwriteOutput(true);
+Config.setVideoImageFormat("jpeg");
+Config.setPreferLosslessAudio(true);
+Config.setKeyboardShortcutsEnabled(false);

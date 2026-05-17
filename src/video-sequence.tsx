@@ -1,17 +1,17 @@
-import React from "react";
+import { Video } from "@remotion/media";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
-import { Video } from "@remotion/media";
 import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
 import { VideoProps } from "./schema";
 
-export const VideoSequence: React.FC<{
+export interface VideoSequenceProps {
   videos: VideoProps[];
-  filmSpeed: number;
-  metadata?: Record<string, { durationInSeconds: number }>;
-}> = ({ videos, filmSpeed, metadata = {} }) => {
+  metadata: Record<string, { durationInSeconds: number }>;
+}
+
+export function VideoSequence({ videos, metadata }: VideoSequenceProps) {
   const { fps } = useVideoConfig();
   const presentationForType = (type: string) => {
     switch (type) {
@@ -44,11 +44,9 @@ export const VideoSequence: React.FC<{
           const endSeconds = video.trimEndInSeconds ?? meta.durationInSeconds;
 
           const actualDuration = Math.max(0, endSeconds - startSeconds);
-          const baseDurationInFrames = Math.floor(actualDuration * fps);
-
-          const actualPlaybackRate = video.playbackRate * filmSpeed;
+          const actualPlaybackRate = video.playbackRate;
           const scaledDurationInFrames = Math.floor(
-            baseDurationInFrames / actualPlaybackRate,
+            (actualDuration * fps) / actualPlaybackRate,
           );
           const nextVideo = videos[index + 1];
 
@@ -93,4 +91,4 @@ export const VideoSequence: React.FC<{
       )}
     </TransitionSeries>
   );
-};
+}

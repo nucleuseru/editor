@@ -22,7 +22,6 @@ export const editorSchema = z.object({
   outroDurationInFrames: z.number().default(60),
   width: z.number().default(1280),
   height: z.number().default(768),
-  filmSpeed: z.number().default(1),
   fps: z.number().default(24),
   videos: z.array(videoSchema).default([]),
   captionsSrc: z.string().optional(),

@@ -1,6 +1,6 @@
 import { Input, ALL_FORMATS, UrlSource } from "mediabunny";
 
-export const getVideoDuration = async (src: string) => {
+export const getMediaDuration = async (src: string) => {
   const input = new Input({
     formats: ALL_FORMATS,
     source: new UrlSource(src, {
