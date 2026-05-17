@@ -28,14 +28,14 @@ export function IntroOutro({ text }: { text: string }) {
         style={{
           color: "white",
           opacity,
-          fontSize: "5rem",
+          fontSize: "4rem",
           textAlign: "center",
           fontFamily: "sans-serif",
           whiteSpace: "pre",
           margin: 0,
         }}
       >
-        {text}
+        {text.toUpperCase()}
       </h1>
     </AbsoluteFill>
   );

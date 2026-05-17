@@ -110,8 +110,6 @@ async function calculateMetadata({
       props.outroDurationInFrames,
   );
 
-  console.log(currentVideos);
-
   return {
     durationInFrames,
     fps: props.fps,
@@ -135,20 +133,215 @@ export function RemotionRoot() {
       calculateMetadata={calculateMetadata}
       defaultProps={{
         fps: 24,
-        videos: [],
         width: 1280,
         height: 768,
         captionsSrc: "caption.srt",
         introDurationInFrames: 144,
         outroDurationInFrames: 144,
-        introText: "Welcome to the Editor",
-        outroText: "Thanks for watching",
-        voiceover: { src: "voiceover.mp3", volume: 1, playbackRate: 1 },
+        introText:
+          "OVIE UWANGUE TO OVIE OKOROVIE\nTHE DIVINE MIGRATION AND\nRENEWAL OF UVWIE KINGDOM",
+        outroText:
+          "Ovie Uwangue • Ovie Okorovie\nThe Divine Migration\nThe Renewal of Uvwie",
+        voiceover: { src: "voiceover.mp3", volume: 1, playbackRate: 1.2 },
         backgroundMusic: {
           src: "instrumentation.mp3",
           volume: 0.1,
           playbackRate: 1,
         },
+        videos: [
+          {
+            src: "videos/step_1.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_2.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_3.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_4.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_5.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_6.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_7.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_9.mp4",
+            playbackRate: 1,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 10,
+          },
+          {
+            src: "videos/step_10.mp4",
+            playbackRate: 0.9,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 9.5,
+          },
+          {
+            src: "videos/step_11.mp4",
+            playbackRate: 0.85,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_12.mp4",
+            playbackRate: 0.85,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_13.mp4",
+            playbackRate: 0.85,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_14.mp4",
+            playbackRate: 1,
+            transition: "slide" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_15.mp4",
+            playbackRate: 1,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_16.mp4",
+            playbackRate: 1.1,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_18.mp4",
+            playbackRate: 1,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_17.mp4",
+            playbackRate: 1,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 16,
+          },
+          {
+            src: "videos/step_23.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_24.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_25.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_8.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_26.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_21.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_27.mp4",
+            playbackRate: 0.8,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_19.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_29.mp4",
+            playbackRate: 0.7,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_31.mp4",
+            playbackRate: 0.65,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 10,
+          },
+          {
+            src: "videos/step_28.mp4",
+            playbackRate: 0.6,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_30.mp4",
+            playbackRate: 0.6,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+          },
+          {
+            src: "videos/step_32.mp4",
+            playbackRate: 0.67,
+            transition: "fade" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 17,
+          },
+          {
+            src: "videos/step_33.mp4",
+            playbackRate: 0.6,
+            transition: "none" as const,
+            transitionDurationInFrames: 24,
+            trimEndInSeconds: 3,
+          },
+        ],
       }}
     />
   );

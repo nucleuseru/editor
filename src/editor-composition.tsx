@@ -1,7 +1,7 @@
-import { Audio } from "@remotion/media";
 import { useMemo } from "react";
 import {
   AbsoluteFill,
+  Html5Audio,
   Loop,
   Sequence,
   staticFile,
@@ -76,12 +76,15 @@ export function EditorComposition({
         </Sequence>
       )}
 
-      {videos.length > 0 && captionsSrc && (
+      {voiceover && videos.length > 0 && captionsSrc && (
         <Sequence
           from={introDurationInFrames}
           durationInFrames={totalVideoDuration}
         >
-          <CaptionsDisplay src={captionsSrc} />
+          <CaptionsDisplay
+            src={captionsSrc}
+            playbackRate={voiceover.playbackRate ?? 1}
+          />
         </Sequence>
       )}
 
@@ -101,7 +104,7 @@ export function EditorComposition({
             Math.floor(backgroundMusicDurationInSeconds * fps),
           )}
         >
-          <Audio
+          <Html5Audio
             src={getSource(backgroundMusic.src)}
             volume={() => backgroundMusic.volume ?? 1}
             playbackRate={backgroundMusic.playbackRate ?? 1}
@@ -114,7 +117,7 @@ export function EditorComposition({
           from={voiceoverStart}
           durationInFrames={Math.max(1, voiceoverDuration)}
         >
-          <Audio
+          <Html5Audio
             src={getSource(voiceover.src)}
             volume={() => voiceover.volume ?? 1}
             playbackRate={voiceover.playbackRate ?? 1}

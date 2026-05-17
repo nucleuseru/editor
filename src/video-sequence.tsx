@@ -1,9 +1,8 @@
-import { Video } from "@remotion/media";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
-import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
+import { OffthreadVideo, staticFile, useVideoConfig } from "remotion";
 import { VideoProps } from "./schema";
 
 export interface VideoSequenceProps {
@@ -43,32 +42,32 @@ export function VideoSequence({ videos, metadata }: VideoSequenceProps) {
           const startSeconds = video.trimStartInSeconds ?? 0;
           const endSeconds = video.trimEndInSeconds ?? meta.durationInSeconds;
 
+          const nextVideo = videos[index + 1];
           const actualDuration = Math.max(0, endSeconds - startSeconds);
           const actualPlaybackRate = video.playbackRate;
           const scaledDurationInFrames = Math.floor(
             (actualDuration * fps) / actualPlaybackRate,
           );
-          const nextVideo = videos[index + 1];
 
-          const startFromFrames = Math.floor(startSeconds * fps);
-          const endAtFrames = Math.floor(endSeconds * fps);
+          const startFromFrames = Math.floor(
+            (startSeconds * fps) / actualPlaybackRate,
+          );
+          const endAtFrames = Math.floor(
+            (endSeconds * fps) / actualPlaybackRate,
+          );
 
           acc.push(
             <TransitionSeries.Sequence
               key={`seq-${video.src}-${index}`}
               durationInFrames={Math.max(1, scaledDurationInFrames)}
             >
-              <AbsoluteFill style={{ backgroundColor: "black" }}>
-                <Video
-                  src={getSource(video.src)}
-                  playbackRate={actualPlaybackRate}
-                  muted={true}
-                  trimBefore={startFromFrames}
-                  trimAfter={endAtFrames}
-                  objectFit="cover"
-                  style={{ width: "100%", height: "100%" }}
-                />
-              </AbsoluteFill>
+              <OffthreadVideo
+                muted={true}
+                trimAfter={endAtFrames}
+                src={getSource(video.src)}
+                trimBefore={startFromFrames}
+                playbackRate={actualPlaybackRate}
+              />
             </TransitionSeries.Sequence>,
           );
 

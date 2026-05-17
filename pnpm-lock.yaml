@@ -14,9 +14,6 @@ importers:
       '@remotion/cli':
         specifier: 4.0.462
         version: 4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      '@remotion/media':
-        specifier: 4.0.462
-        version: 4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@remotion/transitions':
         specifier: 4.0.462
         version: 4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -429,12 +426,6 @@ packages:
 
   '@remotion/media-utils@4.0.462':
     resolution: {integrity: sha512-naC7SVMO979E6kRzXxL3H1IoaNdTucE+7NbYDbt6ixrlsFtenpiRaVH0RlJPmYXmcwss3dvmmabVwrQ7RrMB5Q==}
-    peerDependencies:
-      react: '>=16.8.0'
-      react-dom: '>=16.8.0'
-
-  '@remotion/media@4.0.462':
-    resolution: {integrity: sha512-BAWdzuOQkU3tKyH+39W54qwX7ANtkYwSOkF4fjqMgOJe3JaLS5RUWPlctx8r61j16XNV2kERCvTA6rCAsFPxkQ==}
     peerDependencies:
       react: '>=16.8.0'
       react-dom: '>=16.8.0'
@@ -1892,14 +1883,6 @@ snapshots:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
       remotion: 4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-
-  '@remotion/media@4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
-    dependencies:
-      mediabunny: 1.45.0
-      react: 19.2.3
-      react-dom: 19.2.3(react@19.2.3)
-      remotion: 4.0.462(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      zod: 4.3.6
 
   '@remotion/paths@4.0.462': {}
 

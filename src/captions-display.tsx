@@ -2,7 +2,12 @@ import { Caption, parseSrt } from "@remotion/captions";
 import { useCallback, useEffect, useState } from "react";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 
-export function CaptionsDisplay({ src }: { src: string }) {
+export interface CaptionsDisplayProps {
+  src: string;
+  playbackRate: number;
+}
+
+export function CaptionsDisplay({ src, playbackRate }: CaptionsDisplayProps) {
   const [captions, setCaptions] = useState<Caption[] | null>(null);
   const { fps } = useVideoConfig();
 
@@ -30,27 +35,31 @@ export function CaptionsDisplay({ src }: { src: string }) {
   }
 
   return captions.map((caption, index) => {
-    const startFrame = (caption.startMs / 1000) * fps;
-    const endFrame = (caption.endMs / 1000) * fps;
-    const durationInFrames = Math.max(1, endFrame - startFrame);
+    const duration = Math.max(0, caption.endMs - caption.startMs) / 1000;
+    const durationInFrames = Math.floor((duration * fps) / playbackRate);
+
+    const startFrame = Math.floor(
+      (caption.startMs * fps) / (playbackRate * 1000),
+    );
 
     return (
       <Sequence
         key={index}
-        from={Math.floor(startFrame)}
-        durationInFrames={Math.floor(durationInFrames)}
+        from={startFrame}
+        durationInFrames={Math.max(1, durationInFrames)}
       >
         <AbsoluteFill
           style={{
             justifyContent: "flex-end",
             alignItems: "center",
-            paddingBottom: "5%",
+            paddingBottom: "4%",
           }}
         >
           <div
             style={{
-              fontSize: 40,
+              fontSize: 32,
               color: "white",
+              whiteSpace: "pre",
               fontWeight: "bold",
               textAlign: "center",
               fontFamily: "sans-serif",
